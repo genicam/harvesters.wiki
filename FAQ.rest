@@ -1,3 +1,30 @@
+#####################################################################################
+I think I pointed out an existing CTI file but Harvester says the image doesn't exist
+#####################################################################################
+
+Following the "Getting started" page, I actually pointed out the location where my target CTI files are located as follows:
+
+.. code-block:: shell
+
+    h = Harvester()
+    h.add_cti_file('c:\path\to\my_target.cti')
+    h.update_device_info_list()
+
+.. code-block:: shell
+
+    _gentl.LoadLibraryException: GenTL exception: Failed to load CTI file; dlopen(..., 1): image not found (ID: -10001)
+
+******
+Answer
+******
+
+If you want to describe a file path using the Windows style separator, you will have to use ``\\`` instead of ``\``. I mean you had to code as follows:
+
+.. code-block:: shell
+
+    h = Harvester()
+    h.add_cti_file('c:\\path\\to\\my_target.cti')
+
 ###################################################################
 I actually loaded a ``.cti`` file but Harvester returns me an error
 ###################################################################
@@ -20,7 +47,7 @@ However, Harvester raises the following exception.
 Answer
 ******
 
-Are you sure the CTI file was generated for your target operating system? In general, CTI files are system dependent and usually don't work on other operating systems; so the Windows version works only on Windows and the others as well. Please make sure if the CTI file is generated for your target operatingsystem.
+Are you sure the CTI file was generated for your target operating system? In general, CTI files are system dependent and usually don't work on other operating systems; so the Windows version works only on Windows and the others as well. Actually, CTI files are shared objects or DLLs that renamed the file extension to ``cti``. Please make sure if the CTI file is generated for your target operatingsystem.
 
 ############################################################
 Images in ``.rst`` files are not displayed on my web browser
