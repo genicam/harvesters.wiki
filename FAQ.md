@@ -1,3 +1,15 @@
+# I actually loaded a ``.cti`` file but Harvester returns me an error
+
+Following the "Getting started" page, I actually pointed out the location where my target CTI files are located. However, Harvester raises the following exception.
+
+```
+_gentl.LoadLibraryException: GenTL exception: Failed to load CTI file; /home/server/Desktop/ctifiles/GxGVTL.cti: invalid ELF header (ID: -10001)
+```
+
+## Answer
+
+Are you sure the CTI file is for yoru target operating system? In general, CTI files are system dependent and usually doesn't work on other operating systems; so the Windows version works only on Windows and the others as well. Please make sure if the CTI file is generated for your target operatingsystem.
+
 # Images in ``.rst`` files are not displayed on my web browser
 
 Any image in .rst files is not correctly displayed on my web browser while I'm trying it at my office. However, they are actually displayed if I browse them on my private laptop. What is the difference?
