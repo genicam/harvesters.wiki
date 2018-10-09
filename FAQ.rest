@@ -12,7 +12,7 @@ Following the "Getting started" page, I actually pointed out the location where 
 
 .. code-block:: shell
 
-    _gentl.LoadLibraryException: GenTL exception: Failed to load CTI file; dlopen(..., 1): image not found (ID: -10001)
+    _gentl.LoadLibraryException: GenTL exception: Failed to load CTI file; The specified module could not be found. (ID: -10001)
 
 ******
 Answer
