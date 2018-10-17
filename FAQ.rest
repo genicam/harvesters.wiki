@@ -1,6 +1,28 @@
-#####################################################################################
-I think I pointed out an existing CTI file but Harvester says the image doesn't exist
-#####################################################################################
+############################################################################
+I pointed out a CTI file but Harvester says the image doesn't exist (Part 2)
+############################################################################
+
+Following the "Getting started" page, I **copied a CTI file to my location** and actually pointed out the location where my target CTI files are located as follows:
+
+.. code-block:: shell
+
+    h = Harvester()
+    h.add_cti_file('my_target.cti')
+    h.update_device_info_list()
+
+.. code-block:: shell
+
+    _gentl.LoadLibraryException: GenTL exception: Failed to load CTI file; The specified module could not be found. (ID: -10001)
+
+******
+Answer
+******
+
+A CTI file is a shared library actually. So **PLEASE DO NOT USE THE COPIED FILE**. Library manufacturers provide you CTI files in appropriate locations because the libraries may need to retrieve relevant libraries to link. If you use the copied one, it may be located in an incorrect location where the library can't load other relevant libraries.
+
+############################################################################
+I pointed out a CTI file but Harvester says the image doesn't exist (Part 1)
+############################################################################
 
 Following the "Getting started" page, I actually pointed out the location where my target CTI files are located as follows:
 
