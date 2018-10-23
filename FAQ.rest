@@ -4,7 +4,7 @@ I pointed out a CTI file but Harvester says the image doesn't exist (Part 2)
 
 Following the "Getting started" page, I **copied a CTI file to my location** and actually pointed out the location where my target CTI files are located as follows:
 
-.. code-block:: shell
+.. code-block:: python
 
     h = Harvester()
     h.add_cti_file('my_target.cti')
@@ -26,7 +26,7 @@ I pointed out a CTI file but Harvester says the image doesn't exist (Part 1)
 
 Following the "Getting started" page, I actually pointed out the location where my target CTI files are located as follows:
 
-.. code-block:: shell
+.. code-block:: python
 
     h = Harvester()
     h.add_cti_file('c:\path\to\my_target.cti')
@@ -42,14 +42,14 @@ Answer
 
 If you want to describe a file path using the Windows style directory separator, you will have to use ``\\`` instead of ``\``. I mean you had to code as follows:
 
-.. code-block:: shell
+.. code-block:: python
 
     h = Harvester()
     h.add_cti_file('c:\\path\\to\\my_target.cti')
 
 Or, the UNIX style is also a way to go:
 
-.. code-block:: shell
+.. code-block:: python
 
     h.add_cti_file('c:/path/to/my_target.cti')
 
@@ -59,7 +59,7 @@ I actually loaded a ``.cti`` file but Harvester returns me an error
 
 Following the "Getting started" page, I actually pointed out the location where my target CTI files are located as follows:
 
-.. code-block:: shell
+.. code-block:: python
 
     h = Harvester()
     h.add_cti_file('/path/to/my_target.cti')
