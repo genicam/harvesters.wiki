@@ -18,9 +18,7 @@ Following the "Getting started" page, I **copied a CTI file to my location** and
 Answer
 ******
 
-.. role:: red
-
-A CTI file is a shared library actually. So :red:`PLEASE DO NOT USE THE COPIED CTI FILE`. Library manufacturers provide you CTI files in appropriate locations because the libraries may need to retrieve relevant libraries to link. If you use the copied one, it may be located in an incorrect location where the library can't load other relevant libraries.
+A CTI file is a shared library actually. So **PLEASE DO NOT USE THE COPIED CTI FILE**. Library manufacturers provide you CTI files in appropriate locations because the libraries may need to retrieve relevant libraries to link. If you use the copied one, it may be located in an incorrect location where the library can't load other relevant libraries.
 
 ############################################################################
 I pointed out a CTI file but Harvester says the image doesn't exist (Part 1)
