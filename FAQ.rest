@@ -47,7 +47,7 @@ If you want to describe a file path using the Windows style directory separator,
     h = Harvester()
     h.add_cti_file('c:\\path\\to\\my_target.cti')
 
-Or, the UNIX style is also a way to go.
+Or, the UNIX style is also a way to go:
 
 .. code-block:: shell
 
