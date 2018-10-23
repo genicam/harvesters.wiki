@@ -51,7 +51,6 @@ Or, the UNIX style is also a way to go:
 
 .. code-block:: shell
 
-    h = Harvester()
     h.add_cti_file('c:/path/to/my_target.cti')
 
 ###################################################################
