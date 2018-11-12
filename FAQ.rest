@@ -2,7 +2,7 @@
 I want to identify the dependency of the installed Python packages
 ##################################################################
 
-It's not always but sometimes I need to check the dependenies of the Python packages that I installed using ``pip``. Is there any way to make it easily?
+It's not always but sometimes I need to check the dependenies of the Python packages that I installed using ``pip``. Is there any way to easily make it?
 
 ******
 Answer
