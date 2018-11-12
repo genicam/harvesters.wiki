@@ -1,3 +1,27 @@
+##################################################################
+I want to identify the dependency of the installed Python packages
+##################################################################
+
+It's not always but sometimes I need to check the dependenies of the Python packages that I installed using ``pip``. Is there any way to make it easily?
+
+******
+Answer
+******
+
+Maybe `pipdeptree <https://github.com/naiquevin/pipdeptree>`_ could help you. You can install ``pipdeptree`` typing the following command:
+
+.. code-block:: shell
+
+    $ pip install pipdeptree
+
+After installed that, type the following command:
+
+.. code-block:: shell
+
+    $ pipdeptree
+
+It will dispay the dependency tree.
+
 ############################################################################
 I pointed out a CTI file but Harvester says the image doesn't exist (Part 2)
 ############################################################################
