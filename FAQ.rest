@@ -1,3 +1,19 @@
+###################################################
+I want to upgrade Harvester to an arbitrary version
+###################################################
+
+How can I upgrade Harvester to an arbitrary version using ``pip``?
+
+******
+Answer
+******
+
+You can upgrade/downgrade Harvester just typing as follows; if you want to upgrade to ``0.2.0`` then:
+
+.. code-block:: shell
+
+    $ pip install harvesters==0.2.0
+
 ##################################################################
 I want to identify the dependency of the installed Python packages
 ##################################################################
