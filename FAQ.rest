@@ -1,3 +1,43 @@
+#######################################################
+Harvester raises `ClosedException` but I don't know why
+#######################################################
+
+I'm just creating `ImageAcquirer` objects passing a factory method a `Harvester` object:
+
+```
+class Foo:
+    def create_image_acquirer(harvester: Harvester, index: int):
+        return harvester.create_image_acquirer(id_=index)
+```
+
+However, Harvester unexpectedly raises `ClosedException`. Why?
+
+```
+Exception ignored in: <function ImageAcquirer.__del__ at 0x0000019F2A2E8C80>
+Traceback (most recent call last):
+  File "C:\Python37\lib\site-packages\harvesters\core.py", line 1383, in __del__
+    self.destroy()
+  File "C:\Python37\lib\site-packages\harvesters\core.py", line 1968, in destroy
+    self._parent._destroy_image_acquirer(self)
+  File "C:\Python37\lib\site-packages\harvesters\core.py", line 2489, in _destroy_image_acquirer
+    id_ = ia._device.id_
+  File "C:\Python37\lib\site-packages\genicam2\gentl.py", line 3238, in _get_id_
+    return _gentl.Device__get_id_(self)
+_gentl.ClosedException: GenTL exception: Tried to call a function but the library has been closed. Call GCInitLib first. (ID: -10002)
+```
+
+******
+Answer
+******
+
+A possible short answer is you don't hold the `Harvester` object while the created `ImageAcquirer` objects. 
+
+Nothing wrong with creating `ImageAcquirer` objects calling a factory method but if the `Foo` object reaches out to its life although the `ImageAcquirer` objects will keep existing, the C++ objects of each Python `ImageAcquirer` object will be automatically destructed by design.
+
+Having that destruction, the `ImageAcquirer` objects turn dangling and any operation on the objects lose meaning because it's C++ object has gone.
+
+Again, please keep holding the `Harvester` object as long as you keep holding `ImageAcquirer` objects.
+
 ###################################################
 I want to upgrade Harvester to an arbitrary version
 ###################################################
