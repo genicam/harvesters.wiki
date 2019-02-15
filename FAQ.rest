@@ -1,3 +1,22 @@
+########################################################################################
+I'm trying to involve 2 or more netowrk interface cards but it corrupts my program. Why?
+########################################################################################
+
+My program involves 2 or more network interface cards, NICs in short. However, everything is fine as long as I use only a single NIC but my program turns corrpted once I started to use 2 or more network interface cards. Why is this issue happening?
+
+******
+Answer
+******
+
+Assign individual subnet to each NIC. They should not reside in the same subnet. 
+
+********
+See also
+********
+
+Microsoft: `How multiple adapters on the same network are expected to behave
+<https://support.microsoft.com/en-ca/help/175767/how-multiple-adapters-on-the-same-network-are-expected-to-behave>`_ 
+
 ################################################
 How can I check the version number of Harvester?
 ################################################
