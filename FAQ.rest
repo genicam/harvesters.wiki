@@ -1,3 +1,20 @@
+################################################
+How can I check the version number of Harvester?
+################################################
+
+I'm using Harvester and would like to know its version number.
+
+******
+Answer
+******
+
+You can check the version number referring to the `__version__` property. The code would like like as follows:
+
+```
+import harvesters
+print(harvesters.__version__)
+```
+
 #######################################################
 Harvester raises `ClosedException` but I don't know why
 #######################################################
