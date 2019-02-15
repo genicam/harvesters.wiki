@@ -34,6 +34,12 @@ from harvesters import __version))
 print(__version__)
 ```
 
+It would give you a string, for example:
+
+```
+'0.2.8'
+```
+
 #######################################################
 Harvester raises `ClosedException` but I don't know why
 #######################################################
