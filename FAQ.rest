@@ -30,8 +30,8 @@ Answer
 You can check the version number referring to the ``__version__`` property. The code would like like as follows:
 
 ```
-import harvesters
-print(harvesters.__version__)
+from harvesters import __version))
+print(__version__)
 ```
 
 #######################################################
