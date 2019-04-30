@@ -1,3 +1,15 @@
+#################################################################
+I'd like to store the downloaded XML/Zip file. How can I do that?
+#################################################################
+
+I would like to store the downloaded XML/Zip file of the target devices. How can I do that?
+
+******
+Answer
+******
+
+You can use an environment variable, ``HARVESTERS_XML_FILE_DIR``, to specify the directory where downloaded Zip/XML files are stored. Set a directory to the variable and then execute your program that uses Harvester. You will find the expected file in the specified location when the program tried to create an ``ImageAcquirer`` object.
+
 ########################################################################################
 I'm trying to involve 2 or more netowrk interface cards but it corrupts my program. Why?
 ########################################################################################
