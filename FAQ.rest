@@ -1,3 +1,24 @@
+############################################################################
+I would like to install a specific version of Harvester. How should I do it?
+############################################################################
+
+I would like to install a specific version of Harvester. How should I do it?
+
+******
+Answer
+******
+
+If you want to install the latest version in the version 0 line, then execute the following command:
+
+```
+$ pip uninstall harvesters
+$ pip install harvesters<1 -U --no-cache-dir
+```
+
+As always, it is better to learn from the original source:
+
+https://pip.pypa.io/en/stable/reference/pip_install/#id49
+
 ###############################################################################
 Why doesn't the device have the GenICam feature nodes that I want to work with?
 ###############################################################################
