@@ -12,7 +12,7 @@ If you want to install the latest version in the version 0 line, then execute th
 
 ```
 $ pip uninstall harvesters
-$ pip install harvesters<1 -U --no-cache-dir
+$ pip install harvesters<1 --no-cache-dir
 ```
 
 As always, it is better to learn from the original source:
