@@ -22,7 +22,9 @@ Instead of:
 node_map = ia.device.node_map
 ```
 
-The latter code returns you the node map that the GenTL Device module holds. Their names are very similar but note that they are not identical. The distinguish had been introduced at version 0.2.12 resoling issue [#84](https://github.com/genicam/harvesters/issues/84).
+The latter code returns you the node map that the GenTL Device module holds. Their names are very similar but note that they are not identical. The distinguish had been introduced at version 0.2.12 resoling issue 84:
+
+https://github.com/genicam/harvesters/issues/84
 
 #################################################
 Harvester fails to load TLSimu. What's happening?
