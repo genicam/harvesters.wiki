@@ -10,7 +10,7 @@ Answer
 
 Maybe you are accessing a GenTL Device module instead of the physical remote device i.e. the camera.
 
-To access the remote device, you must code as follows:
+To get the node map of the remote device, you must code as follows:
 
 ```
 node_map = ia.remote_device.node_map
