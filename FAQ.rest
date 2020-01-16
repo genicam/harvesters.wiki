@@ -1,3 +1,29 @@
+###############################################################################
+Why doesn't the device have the GenICam feature nodes that I want to work with?
+###############################################################################
+
+I think I'm accessing my camera but it does not have any GenICam feature node that I am expecting to work with.
+
+******
+Answer
+******
+
+Maybe you are accessing a GenTL Device module instead of the physical remote device i.e. the camera.
+
+To access the remote device, you must code as follows:
+
+```
+node_map = ia.remote_device.node_map
+```
+
+Instead of:
+
+```
+node_map = ia.device.node_map
+```
+
+The latter code returns you the node map that the GenTL Device module holds. Their names are very similar but note that they are not identical. The distinguish had been introduced at version 0.2.12 resoling issue #84.
+
 #################################################
 Harvester fails to load TLSimu. What's happening?
 #################################################
