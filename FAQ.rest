@@ -1,3 +1,27 @@
+###################################################################################################
+I think I have loaded a valid GenTL Producer but it says no device is available. Why? (Linux/macOS)
+###################################################################################################
+
+I think I have loaded a valid GenTL Producer on a Harvester object but it says no device is available. Why doesn't Harvester enumerate the devices that I am seeing in person?
+
+******
+Answer
+******
+
+Please review the path that you have set. Doesn't it include the tilde (\~) in the path? If so, replace it with the actual path. Harvester does not parse the tilde.
+
+If you set a path as follows:
+
+```
+harvester.add_cti_file('~/path/to/abc.cti')
+```
+
+Rewrite the code as follows (for example):
+
+```
+harvester.add_cti_file('/usr/john/path/to/abc.cti')
+```
+
 ############################################################################
 I would like to install a specific version of Harvester. How should I do it?
 ############################################################################
