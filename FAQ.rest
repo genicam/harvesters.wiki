@@ -70,6 +70,7 @@ class CallbackOnNewBuffer(Callback):
         # You would implement this method by yourself.
         with self._ia.fetch_buffer() as buffer:
             # Work with the fetched buffer.
+            print(buffer)
             ...
 ```
 
