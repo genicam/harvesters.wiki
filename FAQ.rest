@@ -33,7 +33,7 @@ See ticket #127 (https://github.com/genicam/harvesters/issues/127) for details.
 Callbacks
 =========
 
-Since version 1.2, Harvester has introduced a much more flexible way for callbacks. Just involving callbacks, you can handle some specific events that happen on a `Harvester` object or an `ImageAcquier` object. So how can we know the defined events? 
+Since version 1.2, Harvester has introduced a much more flexible way for callbacks. Just involving callbacks, you can handle some specific events that happen on an `ImageAcquier` object. So how can we know the defined events? 
 
 ```
 from harvesters.core import ImageAcquirer
