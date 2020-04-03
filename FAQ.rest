@@ -1,3 +1,28 @@
+##################################################
+Invalid layout of buffer attached to chunk parser!
+##################################################
+
+I get the following exception once I start image acquisition. Why? What should I do?
+
+```
+2019-06-12 10:28:37,099 :: harvesters.core :: ERROR :: Invalid layout of buffer attached to chunk parser! : RuntimeException thrown (file 'ChunkAdapterGEV.cpp', line 97)
+Traceback (most recent call last):
+File "/home/mbiernacki/PycharmProjects/Ranger3/venv/lib/python3.6/site-packages/harvesters/core.py", line 1802, in _update_chunk_data
+self._chunk_adapter.attach_buffer(buffer.raw_buffer)
+File "/home/mbiernacki/PycharmProjects/Ranger3/venv/lib/python3.6/site-packages/genicam2/genapi.py", line 2960, in attach_buffer  return _genapi.ChunkAdapterGEV_attach_buffer(self, pBuffer, pAttachStatistics)
+_genapi.RuntimeException: Invalid layout of buffer attached to chunk parser! : RuntimeException thrown (file 'ChunkAdapterGEV.cpp', line 97)
+```
+
+******
+Answer
+******
+
+First, the exception is raised by the GenICam GenApi reference implementation library and Harvester is just passed it to you because the situation is critical and the decision should be made by you.
+
+A typical reason for the invalid layout can be caused by data corruption in the delivered chunk data. Even if a set of data is delivered to you over the transport layer technology, it guarantees that the data has not been altered but it does not the data itself is valid. Such corruption can be made by the source of the data, i.e., a camera itself. Most of the cases you would need to consult with the technical support of the camera manufacturer beucase such corruption could be made by a defect of the camera design.
+
+If you are not willing to turn on the GenICam chunk data feature, then you should just turn `ChunkModeActive` off. This will work as a workaround because the camera will not append chunk data that is identified as invalid. However, again, you should understand something is wrong with the camera itself even if you can get rid of the exception.
+
 ###################################################################################################
 I think I have loaded a valid GenTL Producer but it says no device is available. Why? (Linux/macOS)
 ###################################################################################################
