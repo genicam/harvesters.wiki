@@ -1,3 +1,103 @@
+##############################################################
+My library/program does not work with Harvester >= version 1.2
+##############################################################
+
+Since I upgraded Harvester to version 1.2, my program has stopped working. What's wrong with that version? What should I do to get my program/library working again with Harvester >= 1.2?
+
+******
+Answer
+******
+
+There is a bit wide gap between versions 1.1 and 1.2. It's always awkward to enforce you to have modification on your side but I would like to prioritize the usability and performance rather than backward compatibility. I totally understand such inconvenience is coming from my lack of software development skills. Please excuse me! 
+
+In the following sections, I would like to introduce you cases where you need to make modifications to your code. Please feel free to open issue tickets if you are not fully sure what you should do to work with Harvester >= version 1.2.
+
+Identifiers
+===========
+
+Since version 1.2, some identifiers have been shortened because the original ones had been lengthy and redundant. Please check how you should change identifiers:
+
+* Harvester
+    * cti_files ---> files
+    * add_cti_file() ---> add_file()
+    * remove_cti_file() ---> remove_file()
+    * remove_cti_files() ---> remove_files()
+    * update_device_info_list() ---> update()
+* ImageAcquirer
+    * is_acquiring_images() ---> is_acquiring()
+    * start_image_acquisition() ---> start_acquisition()
+    * stop_image_acquisition() ---> stop_acquisition()
+
+See ticket #127 (https://github.com/genicam/harvesters/issues/127) for details.
+
+Callbacks
+=========
+
+Since version 1.2, Harvester has introduced a much more flexible way for callbacks. Just involving callbacks, you can handle some specific events that happen on a `Harvester` object or an `ImageAcquier` object. So how can we know the defined events? 
+
+```
+from harvesters.core import Events
+print(Events.__members__)
+```
+
+Then you'd get the following output:
+
+```
+mappingproxy({'ON_TERMINATED': <Events.ON_TERMINATED: 0>,
+              'ON_NEW_BUFFER': <Events.ON_NEW_BUFFER: 1>,
+              'ON_STOP_ACQUISITION': <Events.ON_STOP_ACQUISITION: 2>})
+```
+
+So far, three events have been defined. So how can we get a callback working? To get a callback working, you will have to do two things: The first is to know which events are supported. To know the supported events, you can get the answer from the `capable_events` property of the `ImageAcquire` class. 
+
+```
+TODO:
+```
+
+The second thing to do is to design and implement your own callback class deriving from the `Callback` class that Harvester defines.
+
+```
+from harvesters.core import Callback
+
+class CallbackOnNewBuffer(Callback):
+    def __init__(self, ia: ImageAcquirer):
+        #
+        super().__init__()
+        #
+        self._ia = ia
+
+    def emit(self, context):
+        # You would implement this method by yourself.
+        with self._ia.fetch_buffer() as buffer:
+            # Work with the fetched buffer.
+            ...
+```
+
+When the event happened, the source object will call the `emit` method passing itself to the `context` parameter. So almost of the cases, you would have to implement your recipes as a reaction to the event.
+
+Having implemented your callback class, then add the callback object to the target `ImageAcquirer` object. You can add a callback on a specific event through the `add_callback` method:
+
+```
+self.on_new_buffer = CallbackOnNewBuffer
+ia.add_callback(
+    Events.ON_NEW_BUFFER_AVAILABLE,
+    self.on_new_buffer
+)
+```
+
+Then now you are ready to get the things to work. Just start image acquisition with the `start_acquisition` method but you have to pass a special parameter to enable `ON_NEW_BUFFER` event. To enable that, please pass `run_in_background=True` to it:
+
+```
+# Note that it's required when you want to catch `ON_NEW_BUFFER` event:
+ia.start_acquisition(run_in_background=True)
+```
+
+Passing `run_in_background=True` to the `start_acquisition` method, the `ImageAcquirer` object starts to run an image acquisition thread in the background to call the `emit` method to notify you. One thing you should remember is relying on a callback is not wrong and there actually is such a valid use case. However, it means another additional layer as the dedicated thread in your image acquisition process and it tends to give you a drawback such as latency which might drug you away from the perfect.
+
+If you want to prioritize the performance in the sense of fastness, you should design a program that directly fetches buffers when the program can work. In that case, you must just call `start_acquisition()`. This has the same effect as calling `start_acquisition(run_in_background=False)`.
+
+TODO: To be documented.
+
 ##################################################
 Invalid layout of buffer attached to chunk parser!
 ##################################################
@@ -19,7 +119,7 @@ Answer
 
 First, the exception is raised by the GenICam GenApi reference implementation library and Harvester is just passed it to you because the situation is critical and the decision should be made by you.
 
-A typical reason for the invalid layout can be caused by data corruption in the delivered chunk data. Even if a set of data is delivered to you over the transport layer technology, it guarantees that the data has not been altered but it does not the data itself is valid. Such corruption can be made by the source of the data, i.e., a camera itself. Most of the cases you would need to consult with the technical support of the camera manufacturer beucase such corruption could be made by a defect of the camera design.
+A typical reason for the invalid layout can be caused by data corruption in the delivered chunk data. Even if a set of data is delivered to you over the transport layer technology, it guarantees that the data has not been altered but it does not the data itself is valid. Such corruption can be made by the source of the data, i.e., a camera itself. Most of the cases you would need to consult with the technical support of the camera manufacturer because such corruption could be made by a defect of the camera design.
 
 If you are not willing to turn on the GenICam chunk data feature, then you should just turn `ChunkModeActive` off. This will work as a workaround because the camera will not append chunk data that is identified as invalid. However, again, you should understand something is wrong with the camera itself even if you can get rid of the exception.
 
@@ -370,3 +470,15 @@ Finally, open the README.rst in your working copy from it:
     $ restview README.rst
 
 ``restview`` will open your default web browser and show the contents of the ``.rst`` file. In the displayed contents the images in the ``.rst`` file should be correctly displayed.
+
+#########################
+Documentation style guide
+#########################
+
+Which style guide should I follow?
+
+******
+Answer
+******
+
+https://documentation-style-guide-sphinx.readthedocs.io/en/latest/style-guide.html#headings
