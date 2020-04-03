@@ -36,16 +36,16 @@ Callbacks
 Since version 1.2, Harvester has introduced a much more flexible way for callbacks. Just involving callbacks, you can handle some specific events that happen on a `Harvester` object or an `ImageAcquier` object. So how can we know the defined events? 
 
 ```
-from harvesters.core import Events
-print(Events.__members__)
+from harvesters.core import ImageAcquirer
+print(ImageAcquirer.Events.__members__)
 ```
 
 Then you'd get the following output:
 
 ```
-mappingproxy({'ON_TERMINATED': <Events.ON_TERMINATED: 0>,
-              'ON_NEW_BUFFER': <Events.ON_NEW_BUFFER: 1>,
-              'ON_STOP_ACQUISITION': <Events.ON_STOP_ACQUISITION: 2>})
+mappingproxy({'ON_TERMINATED': <ImageAcquirer.Events.ON_TERMINATED: 0>,
+              'ON_NEW_BUFFER': <ImageAcquirer.Events.ON_NEW_BUFFER: 1>,
+              'ON_STOP_ACQUISITION': <ImageAcquirer.Events.ON_STOP_ACQUISITION: 2>})
 ```
 
 So far, three events have been defined. So how can we get a callback working? To get a callback working, you will have to do two things: The first is to know which events are supported. To know the supported events, you can get the answer from the `capable_events` property of the `ImageAcquire` class. 
