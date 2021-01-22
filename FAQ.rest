@@ -57,9 +57,11 @@ print(ImageAcquirer.Events.__members__)
 Then you'd get the following output:
 
 ```
-mappingproxy({'ON_TERMINATED': <ImageAcquirer.Events.ON_TERMINATED: 0>,
-              'ON_NEW_BUFFER': <ImageAcquirer.Events.ON_NEW_BUFFER: 1>,
-              'ON_STOP_ACQUISITION': <ImageAcquirer.Events.ON_STOP_ACQUISITION: 2>})
+mappingproxy({'TURNED_OBSOLETE': <ImageAcquirer.Events.TURNED_OBSOLETE: 0>,
+              'RETURN_ALL_BORROWED_BUFFERS': <ImageAcquirer.Events.RETURN_ALL_BORROWED_BUFFERS: 1>,
+              'READY_TO_STOP_ACQUISITION': <ImageAcquirer.Events.READY_TO_STOP_ACQUISITION: 2>,
+              'NEW_BUFFER_AVAILABLE': <ImageAcquirer.Events.NEW_BUFFER_AVAILABLE: 3>,
+              'INCOMPLETE_BUFFER': <ImageAcquirer.Events.INCOMPLETE_BUFFER: 4>})
 ```
 
 So far, three events have been defined. So how can we get a callback working? To get a callback working, you will have to do two things: The first is to know which events are supported. To know the supported events, you can get the answer from the `capable_events` property of the `ImageAcquire` class. 
@@ -95,15 +97,15 @@ Having implemented your callback class, then add the callback object to the targ
 ```
 self.on_new_buffer = CallbackOnNewBuffer
 ia.add_callback(
-    Events.ON_NEW_BUFFER_AVAILABLE,
+    Events.NEW_BUFFER_AVAILABLE,
     self.on_new_buffer
 )
 ```
 
-Then now you are ready to get the things to work. Just start image acquisition with the `start_acquisition` method but you have to pass a special parameter to enable `ON_NEW_BUFFER` event. To enable that, please pass `run_in_background=True` to it:
+Then now you are ready to get the things to work. Just start image acquisition with the `start_acquisition` method but you have to pass a special parameter to enable `NEW_BUFFER_AVAILABLE` event. To enable that, please pass `run_in_background=True` to it:
 
 ```
-# Note that it's required when you want to catch `ON_NEW_BUFFER` event:
+# Note that it's required when you want to catch `NEW_BUFFER_AVAILABLE` event:
 ia.start_acquisition(run_in_background=True)
 ```
 
