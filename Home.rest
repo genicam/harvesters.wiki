@@ -6,166 +6,39 @@ If you have a question, please take look at the following FAQ page first:
 
 If it didn't work for you, try to find a similar issue at [the Issue page](https://github.com/genicam/harvesters/issues). If nobody seems to have discussed the issue yet, please do not hesitate to create an issue ticket.
 
+***************
+GenTL Producers
+***************
 
-******************
-Development Status
-******************
-
-The following table could be informative for you but note that we as the committee are not planning to define any formal certification procedure for Harvester. The following results were presented by Harvester users who confirmed Harvester worked for their use cases.
-
-* N.A.: Not applicable.
-* N.T.: Not tested.
+As of today, we have tested Harvester with the following GenTL Producers and it definitely is the shortest way to get one from the following list to get Harvester working with tangible machine vision cameras:
 
 .. list-table::
     :header-rows: 1
     :align: center
 
     - - Company Name
-      - GenTL Producer for CoaXPress
-      - GenTL Producer for GigE Vision
-      - GenTL Producer for USB3 Vision
-      - GenICam compliant cameras
-    - - `Active Silicon <https://www.activesilicon.com/>`_
-      - Worked
-      - N.A.
-      - N.A.
-      - N.A.
-    - - `Adimec <https://www.adimec.com/>`_
-      - N.A.
-      - N.A.
-      - N.A.
-      - Worked
-    - - `Allied Vision <https://www.alliedvision.com/en/digital-industrial-camera-solutions.html>`_
-      - N.T.
-      - N.T.
-      - N.T.
-      - Worked
-    - - `Automation Technology <https://www.automationtechnology.de/cms/en/>`_
-      - N.A.
-      - N.A.
-      - N.A.
-      - Worked
-    - - `Basler <https://www.baslerweb.com/>`_
-      - N.A.
-      - N.A.
-      - Worked
-      - Worked
-    - - `Baumer Optronic <https://www.baumer.com/se/en/>`_
-      - N.A.
-      - Worked
-      - Worked
-      - Worked
-    - - `CREVIS <http://www.crevis.co.kr/eng/main/main.php>`_
-      - N.A.
-      - N.T.
-      - N.A.
-      - Worked
-    - - `CRITICAL LINK <https://www.criticallink.com>`_
-      - N.A.
-      - N.A.
-      - Worked
-      - Worked
-    - - `DAHENG VISION <http://en.daheng-image.com/main.html>`_
-      - N.A.
-      - Worked
-      - Worked
-      - Worked
-    - - `Euresys <https://www.euresys.com/Homepage>`_
-      - Worked
-      - N.T.
-      - N.T.
-      - N.A.
-    - - `FLIR <https://www.flir.com>`_
-      - N.A.
-      - N.A.
-      - N.A.
-      - Worked
-    - - `Gardasoft <http://www.gardasoft.com>`_
-      - N.A.
-      - N.A.
-      - N.A.
-      - Worked
-    - - `JAI <https://www.jai.com>`_
-      - N.T.
-      - Worked
-      - Worked
-      - Worked
-    - - `The IMAGING SOURCE <https://www.theimagingsource.com/>`_
-      - N.T.
-      - N.T.
-      - N.T.
-      - Worked
-    - - `Lucid Vision Labs <https://thinklucid.com>`_
-      - N.A.
-      - Worked
-      - N.A.
-      - Worked
-    - - `MACNICA Inc. <https://www.macnica.co.jp/en/top>`_
-      - N.T.
-      - N.T.
-      - Worked
-      - Worked
-    - - `MATRIX VISION GmbH <https://www.matrix-vision.com/home-en.html>`_
-      - N.A.
-      - Worked
-      - Worked
-      - Worked
-    - - `Matrox Imaging <https://matrox.com/en/>`_
-      - Worked
-      - N.A.
-      - N.A.
-      - N.A.
-    - - `OMRON SENTECH <https://sentech.co.jp/en/>`_
-      - N.T.
-      - N.T.
-      - Worked
-      - Worked
-    - - `PCO <https://www.pco-imaging.com/>`_
-      - N.A.
-      - N.A.
-      - N.A.
-      - N.T.
-    - - `Roboception <https://roboception.com/en/>`_
-      - N.A.
-      - N.A.
-      - N.A.
-      - Worked
-    - - `SICK <https://www.sick.com/ag/en/>`_
-      - N.A.
-      - Worked
-      - N.A.
-      - Worked
-    - - `Silicon Software <https://silicon.software/>`_
-      - N.T.
-      - N.T.
-      - N.T.
-      - N.A.
-    - - `STEMMER IMAGING <https://www.stemmer-imaging.com/en/>`_
-      - N.T.
-      - Worked
-      - Worked
-      - N.A.
-    - - `Teledyne <http://www.teledynedalsa.com/en/products/imaging/cameras/>`_
-      - N.T.
-      - N.A.
-      - N.A.
-      - Worked
-    - - `Toshiba TELI Corporation <https://www.toshiba-teli.co.jp/en/>`_
-      - N.A.
-      - N.A.
-      - Worked.
-      - Worked
-    - - `Vieworks <http://www.vieworks.com/eng/main.html>`_
-      - N.T.
-      - N.A.
-      - N.A.
-      - N.T.
-    - - `XIMEA <https://www.ximea.com/>`_
-      - N.T.
-      - N.T.
-      - N.T.
-      - N.T.
+      - SDK
+      - Proprietary
+    - - Basler AG
+      - `Pylon <https://www.baslerweb.com/en/products/software/basler-pylon-camera-software-suite/>`_
+      - Yes
+    - - Baumer Optronic
+      - `Baumer GAPI SDK <https://www.baumer.com/ae/en/product-overview/image-processing-identification/software/baumer-gapi-sdk/c/14174>`_
+      - No for GEV and Yes for U3V
+    - - DAHENG VISION
+      - `MER Galaxy View <http://en.daheng-image.com/products_list/&pmcId=a1dda1e7-5d40-4538-9572-f4234be49c9c.html>`_
+      - Yes
+    - - JAI
+      - `JAI SDK <https://www.jai.com/support-software/jai-software>`_
+      - No
+    - - MATRIX VISION GmbH
+      - `mvGenTL Acquire <http://static.matrix-vision.com/mvIMPACT_Acquire/>`_
+      - No
+    - - OMRON SENTECH
+      - `SentechSDK <https://sentech.co.jp/en/data/>`_
+      - Yes
+    - - STEMMER IMAGING
+      - `Common Vision Blox <https://www.commonvisionblox.com/en/cvb-download/>`_
+      - No
 
-Please don't hesitate to tell us if you have tested Harvester with your GenTL Producer or GenICam compliant device. We will add your company/organization name to the list.
-
-
+You might be able to directly download one at their website but please note that perhaps some of them could require you to register your information to get one. In addition, some GenTL Producers might block you to connect other competitors' cameras.
