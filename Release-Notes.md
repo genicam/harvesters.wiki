@@ -1,3 +1,9 @@
+- **Version 1.4.3** (wip, not released yet): Resolved issues: 
+  - [PR #402](https://github.com/genicam/harvesters/pull/402)
+  - [PR #415](https://github.com/genicam/harvesters/pull/415) Issue [#403](https://github.com/genicam/harvesters/issues/403) [#414](https://github.com/genicam/harvesters/issues/414)
+  - [PR #417](https://github.com/genicam/harvesters/pull/417)
+  - [PR #455](https://github.com/genicam/harvesters/pull/455)
+
 - **Version 0.2.18**: Resolves issue [#103](https://github.com/genicam/harvesters/issues/103).
 - **Version 0.2.17**: Resolves issue [#100](https://github.com/genicam/harvesters/issues/100).
 - **Version 0.2.16**: Resolves issue [#98](https://github.com/genicam/harvesters/issues/98). No changes in the functionality.
