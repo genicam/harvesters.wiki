@@ -3,6 +3,7 @@
   - [PR #415](https://github.com/genicam/harvesters/pull/415) Issue [#403](https://github.com/genicam/harvesters/issues/403) [#414](https://github.com/genicam/harvesters/issues/414)
   - [PR #417](https://github.com/genicam/harvesters/pull/417)
   - [PR #421](https://github.com/genicam/harvesters/pull/421) Issue [#408](https://github.com/genicam/harvesters/issues/408)
+  - [PR #445](https://github.com/genicam/harvesters/pull/445) Issue [#420](https://github.com/genicam/harvesters/issues/420)
   - [PR #455](https://github.com/genicam/harvesters/pull/455)
 
 - **Version 0.2.18**: Resolves issue [#103](https://github.com/genicam/harvesters/issues/103).
